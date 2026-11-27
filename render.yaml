@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: elbm-predict
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: elbm-predict-data
+      mountPath: /app/data
+      sizeGB: 1
