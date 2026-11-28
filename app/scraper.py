@@ -107,7 +107,7 @@ def _parse_card(text, source_url):
 async def scrape_winner():
     """Lit les éléments visibles du site public avec un vrai navigateur Playwright."""
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=HEADLESS)
+        browser = await p.chromium.launch(headless=HEADLESS, args=["--no-sandbox", "--disable-setuid-sandbox"])
         page = await browser.new_page(locale="en-US", timezone_id="Africa/Kinshasa")
         try:
             await page.goto(WINNER_UPCOMING_URL, wait_until="domcontentloaded", timeout=PAGE_TIMEOUT_MS)
