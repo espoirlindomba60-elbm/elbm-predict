@@ -11,8 +11,8 @@ from .analyzer import analyze_matches
 
 app = FastAPI(title=APP_NAME, version="1.0.0")
 STATIC_DIR = Path(__file__).parent / "static"
+STATIC_DIR.mkdir(parents=True, exist_ok=True) # Crée le dossier s'il n'existe pas
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-
 @app.on_event("startup")
 async def startup():
     init_db()
